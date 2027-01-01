@@ -393,7 +393,7 @@ function calculate(showMessage = true) {
     total_watt: Math.round(totalWatt * 100) / 100,
     kwh_hari: Math.round(dailyKwh * 1000) / 1000,
     kwh_bulan: Math.round(monthlyKwh * 100) / 100,
-    tarif,
+    tarif: tariff,
     biaya: Math.round(monthlyKwh * tariff),
     rincian: details
   };
