@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231d">
+  <meta name="description" content="Voltwise membantu membaca konsumsi listrik rumah, menguji kebiasaan pemakaian, dan memperkirakan biaya bulanan.">
+  <title>Voltwise — Baca pemakaian listrik rumah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="Voltwise, kembali ke ringkasan">
+      <span class="brand-icon" aria-hidden="true">ϟ</span>
+      <span class="brand-copy">voltwise<span class="brand-period">.</span><small>CATATAN LISTRIK RUMAH</small></span>
+    </a>
+    <div class="rail-label">MEJA KERJA</div>
+    <nav class="side-nav" aria-label="Navigasi utama">
+      <a class="side-link active" href="#dashboard" data-nav><span class="nav-number">00</span><span>Ringkasan</span></a>
+      <a class="side-link" href="#calculator" data-nav><span class="nav-number">01</span><span>Daftar alat</span></a>
+      <a class="side-link" href="#analysis" data-nav><span class="nav-number">02</span><span>Baca pola</span></a>
+      <a class="side-link" href="#scenario" data-nav><span class="nav-number">03</span><span>Uji hemat</span></a>
+      <a class="side-link" href="#guide" data-nav><span class="nav-number">04</span><span>Rumusnya</span></a>
+    </nav>
+    <div class="rail-note">
+      <span class="rail-note-mark" aria-hidden="true">↗</span>
+      <p>Angka yang baik dimulai dari kebiasaan yang dicatat.</p>
+      <small>CATAT · HITUNG · COBA</small>
+    </div>
+    <div class="sidebar-foot"><span>VOLTWISE / 01</span><span>ALAT BANTU RUMAH</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar" id="dashboard">
+      <div>
+        <div class="eyebrow date-eyebrow"><span class="eyebrow-dot"></span><span id="current-date">CATATAN HARI INI</span></div>
+        <h1>Halo, penghuni rumah.</h1>
+        <p>Pelan-pelan kita lihat listriknya pergi ke mana.</p>
+      </div>
+      <div class="save-state" id="save-state"><span class="save-dot"></span><span>Tersimpan di perangkat ini</span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-tag"><span>RUANG CATAT</span><i></i><span>ESTIMASI RUMAHAN</span></div>
+        <h2 id="hero-title">Listriknya kelihatan.<br><em>Hematnya terasa.</em></h2>
+        <p>Masukkan alat dan jam pakainya. Voltwise bantu membaca pola, tanpa perlu menebak dari tagihan.</p>
+        <a class="hero-cta" href="#calculator">Mulai dari daftar alat <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="meter-card" aria-label="Ringkasan energi harian">
+        <div class="meter-card-head"><span>PEMBACAAN SEMENTARA</span><span class="meter-live"><i></i> HITUNGAN AKTIF</span></div>
+        <div class="meter-screen">
+          <div><span class="screen-label">ENERGI / HARI</span><strong id="hero-kwh">0,000</strong></div>
+          <span class="screen-unit">kWh</span>
+        </div>
+        <div class="meter-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="meter-card-foot"><span>DAYA TERDAFTAR <b id="hero-watt">0 W</b></span><span>PERKIRAAN <b id="hero-cost">Rp0</b></span></div>
+        <div class="meter-screw screw-one" aria-hidden="true"></div><div class="meter-screw screw-two" aria-hidden="true"></div>
+      </div>
+      <div class="hero-index" aria-hidden="true">VW — 001 / CATATAN DAYA</div>
+    </section>
+
+    <section class="metric-grid" aria-label="Ringkasan perhitungan">
+      <article class="metric">
+        <div class="metric-head"><span>DAYA TERDAFTAR</span><span class="metric-icon icon-bolt" aria-hidden="true">ϟ</span></div>
+        <div class="metric-value" id="metric-watt">0 <small>W</small></div>
+        <div class="metric-foot">Jika semua perangkat menyala bersamaan</div>
+      </article>
+      <article class="metric">
+        <div class="metric-head"><span>ENERGI SEHARI</span><span class="metric-icon icon-clock" aria-hidden="true">◷</span></div>
+        <div class="metric-value" id="metric-daily">0 <small>kWh</small></div>
+        <div class="metric-foot">Berdasarkan jam pakai yang dicatat</div>
+      </article>
+      <article class="metric metric-cost">
+        <div class="metric-head"><span>BIAYA PER PERIODE</span><span class="metric-icon icon-rupiah" aria-hidden="true">Rp</span></div>
+        <div class="metric-value" id="metric-cost">Rp0</div>
+        <div class="metric-foot">Simulasi tarif × energi bulanan</div>
+      </article>
+    </section>
+
+    <section class="section-block" id="calculator">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / CATAT KEBIASAAN</div><h2>Alat yang dipakai di rumah</h2><p>Isi perkiraan daya di label alat dan rata-rata lama pemakaian per hari.</p></div>
+        <div class="live-pill"><i></i> ANGKA BERUBAH SAAT DIISI</div>
+      </div>
+      <div class="work-grid">
+        <section class="card devices-card" aria-labelledby="devices-title">
+          <div class="card-head"><div><h3 id="devices-title">Daftar perangkat</h3><p>Daftar ini tersimpan otomatis di browser ini.</p></div><span class="counter" id="device-counter">0 perangkat</span></div>
+          <div class="device-list" id="device-list"></div>
+          <button class="add-device" id="add-device" type="button"><b aria-hidden="true">＋</b> Catat perangkat lain</button>
+          <div class="quick-add"><span>CONTOH CEPAT</span>
+            <button type="button" data-preset="Lampu LED|12|1|8|Ruang tamu">Lampu</button>
+            <button type="button" data-preset="Kipas angin|45|1|8|Kamar tidur">Kipas</button>
+            <button type="button" data-preset="AC 1 PK|750|1|8|Kamar tidur">AC 1 PK</button>
+            <button type="button" data-preset="Televisi LED|80|1|5|Ruang keluarga">TV</button>
+            <button type="button" data-preset="Rice cooker|300|1|2|Dapur">Rice cooker</button>
+          </div>
+        </section>
+
+        <aside class="card config-card" aria-labelledby="tariff-title">
+          <div class="card-head"><div><h3 id="tariff-title">Tarif dan periode</h3><p>Sesuaikan dengan golongan pada tagihanmu.</p></div><span class="config-stamp" aria-hidden="true">SET</span></div>
+          <label class="input-label" for="tariff-group">Golongan pelanggan</label>
+          <div class="select-box"><select id="tariff-group">
+            <optgroup label="Rumah tangga — subsidi"><option value="415">R-1/TR · 450 VA subsidi — Rp415/kWh</option><option value="605">R-1/TR · 900 VA subsidi — Rp605/kWh</option></optgroup>
+            <optgroup label="Rumah tangga — nonsubsidi"><option value="1352">R-1/TR · 900 VA RTM — Rp1.352/kWh</option><option value="1444.70" selected>R-1/TR · 1.300 VA — Rp1.444,70/kWh</option><option value="1444.70">R-1/TR · 2.200 VA — Rp1.444,70/kWh</option><option value="1699.53">R-2/TR · 3.500–5.500 VA — Rp1.699,53/kWh</option><option value="1699.53">R-3/TR · ≥ 6.600 VA — Rp1.699,53/kWh</option></optgroup>
+            <optgroup label="Input sendiri"><option value="custom">Masukkan tarif dari tagihan</option></optgroup>
+          </select><span aria-hidden="true">⌄</span></div>
+          <div class="custom-tariff" id="custom-wrap" hidden><label class="input-label" for="custom-tariff">Tarif (Rp/kWh)</label><input id="custom-tariff" type="number" min="0" step="0.01" placeholder="Contoh: 1444.70"></div>
+          <div class="tariff-info"><span class="info-icon" aria-hidden="true">i</span><span id="tariff-description">Tarif rumah tangga 1.300 VA nonsubsidi. Pastikan tarif yang dipilih sesuai tagihan terakhir.</span></div>
+          <div class="tariff-reference">Rujukan tarif: <a href="https://www.pln.co.id/pelanggan-id/tarif-listrik-id/penyesuaian-tarif-id" target="_blank" rel="noreferrer">cek PLN ↗</a></div>
+          <label class="input-label period-label" for="period">Lama periode</label>
+          <div class="select-box"><select id="period"><option value="30">30 hari</option><option value="31">31 hari</option><option value="28">28 hari</option></select><span aria-hidden="true">⌄</span></div>
+          <div class="estimate-box">
+            <div class="estimate-label">KIRA-KIRA DALAM SATU PERIODE</div><div class="estimate-kwh" id="monthly-kwh">0 <small>kWh</small></div>
+            <div class="estimate-line"></div>
+            <div class="estimate-row"><span>Daya terdaftar</span><b id="total-watt">0 W</b></div>
+            <div class="estimate-row"><span>Tarif pilihan</span><b id="selected-rate">Rp1.444,70</b></div>
+            <div class="estimate-row total"><span>Perkiraan biaya</span><b id="estimated-cost">Rp0</b></div>
+          </div>
+          <button class="calculate-btn" id="calculate" type="button">Hitung ulang <span aria-hidden="true">↗</span></button>
+          <p class="small-note">Hasil berupa simulasi pemakaian. Belum termasuk PPJ, biaya administrasi, atau komponen tagihan lain.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block analysis-section" id="analysis">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / BACA POLA</div><h2>Ke mana energi mengalir?</h2><p>Angka per alat dan ruang memudahkanmu menentukan bagian yang ingin dicoba dihemat.</p></div>
+      </div>
+      <div class="analysis-grid">
+        <div class="card chart-card"><div class="card-head"><div><h3>Jejak energi per alat</h3><p>Perkiraan kWh dalam satu periode</p></div><span class="chart-label">KWH / PERIODE</span></div><div class="chart-area"><canvas id="usage-chart" aria-label="Grafik konsumsi energi setiap perangkat"></canvas><div class="chart-empty" id="chart-empty">Tambahkan perangkat untuk melihat polanya.</div></div></div>
+        <aside class="card insight-card"><div class="insight-top"><span class="insight-icon" aria-hidden="true">✳</span><span class="chart-label">CATATAN KECIL</span></div><h3 id="insight-title">Mulai dari satu kebiasaan.</h3><p id="insight-text">Setelah daftar alat diisi, catatan ini menunjukkan perangkat dengan konsumsi paling besar.</p><div class="insight-foot">BACA DULU, BARU UBAH <span aria-hidden="true">↗</span></div></aside>
+      </div>
+      <div class="room-detail-grid">
+        <section class="card room-card"><div class="card-head"><div><h3>Ringkasan per ruang</h3><p>Pindahkan pilihan ruang di daftar alat untuk merapikan bacaan ini.</p></div><span class="chart-label">PETA RUMAH</span></div><div class="room-list" id="room-breakdown"><div class="room-empty">Belum ada ruang yang tercatat.</div></div></section>
+        <section class="card detail-card"><div class="card-head"><div><h3>Rincian pemakaian</h3><p>Angka dari catatan perangkatmu.</p></div><button class="export-btn" id="export-csv" type="button">↓ Unduh CSV</button></div><div class="table-scroll"><table><thead><tr><th>PERANGKAT</th><th>RUANG</th><th>DAYA</th><th>kWh / HARI</th><th>kWh / PERIODE</th></tr></thead><tbody id="detail-body"><tr><td colspan="5" class="empty-table">Belum ada hasil hitung.</td></tr></tbody></table></div></section>
+      </div>
+    </section>
+
+    <section class="section-block scenario-section" id="scenario">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / COBA SATU PERUBAHAN</div><h2>Lab hemat: kalau jamnya dikurangi?</h2><p>Uji kebiasaan kecil dulu. Angka simulasi tidak mengubah daftar alat sampai kamu menekan tombol terapkan.</p></div>
+        <span class="scenario-number" aria-hidden="true">01—?</span>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-controls">
+          <label class="input-label" for="scenario-device">Pilih perangkat untuk dicoba</label>
+          <div class="select-box"><select id="scenario-device" aria-label="Pilih perangkat untuk simulasi hemat"><option value="">Tambahkan perangkat dahulu</option></select><span aria-hidden="true">⌄</span></div>
+          <div class="range-head"><label class="input-label" for="scenario-reduction">Kurangi lama pemakaian</label><strong id="scenario-hours">0 jam / hari</strong></div>
+          <input id="scenario-reduction" class="hours-range" type="range" min="0" max="0" step="0.5" value="0" aria-label="Jam pemakaian yang dikurangi per hari">
+          <div class="range-ends"><span>0 jam</span><span id="scenario-max">0 jam tersedia</span></div>
+          <button class="apply-scenario" id="apply-scenario" type="button" disabled>Terapkan ke daftar <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="scenario-result" aria-live="polite">
+          <div class="scenario-result-top"><span>HASIL KALAU DICOBA</span><span class="scenario-spark" aria-hidden="true">✳</span></div>
+          <div class="scenario-math"><div><small>SEBELUM</small><b id="scenario-before">Rp0</b></div><span aria-hidden="true">→</span><div><small>SESUDAH</small><b id="scenario-after">Rp0</b></div></div>
+          <div class="scenario-saving"><span>Perkiraan selisih / periode</span><strong id="scenario-saving">Rp0</strong></div>
+          <p id="scenario-note">Pilih perangkat dan atur pengurangan jam untuk melihat hasil simulasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block guide-section" id="guide">
+      <div class="eyebrow">04 / CATATAN BELAJAR</div><h2>Rumusnya sederhana.</h2>
+      <p class="guide-intro">Yang menentukan hasilnya tetap data kebiasaanmu sendiri.</p>
+      <div class="formula-grid">
+        <article class="formula-card"><span class="formula-index">01</span><div class="formula-symbol" aria-hidden="true">ϟ</div><h3>Daya terdaftar</h3><p>Daya pada label alat dikali jumlah unit.</p><code>Watt × jumlah</code></article>
+        <article class="formula-card"><span class="formula-index">02</span><div class="formula-symbol" aria-hidden="true">◷</div><h3>Energi harian</h3><p>Daya dikali lama alat menyala.</p><code>Watt × jam ÷ 1.000</code></article>
+        <article class="formula-card"><span class="formula-index">03</span><div class="formula-symbol" aria-hidden="true">Rp</div><h3>Perkiraan biaya</h3><p>Energi periode dikali tarif pilihan.</p><code>kWh × tarif</code></article>
+      </div>
+    </section>
+    <footer class="page-footer"><b>VOLTWISE.</b><span>Catatan pemakaian listrik untuk rumah yang lebih sadar energi.</span><small>ANGKA SIMULASI · BUKAN TAGIHAN RESMI</small></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
