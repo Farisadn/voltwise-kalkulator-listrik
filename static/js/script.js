@@ -10,7 +10,6 @@ let devices = [];
 let currentResult = null;
 let toastTimer;
 let calculateTimer;
-let calculationId = 0;
 
 const tariffDescriptions = {
   "415": "Tarif rumah tangga 450 VA subsidi. Cocokkan kembali dengan golongan pada tagihan terakhir.",
@@ -360,8 +359,7 @@ function inputIsValid() {
     Number.isFinite(device.jam) && device.jam >= 0 && device.jam <= 24
   );
 }
-async function calculate(showMessage = true) {
-  const requestId = ++calculationId;
+function calculate(showMessage = true) {
   const tariff = getTariff();
   const days = Number($("period").value);
   if (!Number.isFinite(tariff) || tariff < 0) {
@@ -375,21 +373,33 @@ async function calculate(showMessage = true) {
     if (showMessage) notify("Periksa nama, daya, jumlah, dan jam pemakaian perangkat.");
     return;
   }
-  try {
-    const response = await fetch("/api/hitung", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ perangkat: devices, tarif: tariff, hari: days })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Perhitungan gagal.");
-    if (requestId !== calculationId) return;
-    currentResult = result;
-    updateView(result);
-    if (showMessage) notify("Catatan hitung diperbarui.");
-  } catch (error) {
-    if (requestId === calculationId) notify(error.message || "Server belum bisa dihubungi.");
-  }
+  let totalWatt = 0;
+  let dailyKwh = 0;
+  const details = devices.map(device => {
+    const deviceWatt = device.watt * device.jumlah;
+    const energy = deviceWatt * device.jam / 1000;
+    totalWatt += deviceWatt;
+    dailyKwh += energy;
+    return {
+      nama: device.nama,
+      ruang: device.ruang,
+      daya_total: Math.round(deviceWatt * 100) / 100,
+      energi_hari: Math.round(energy * 1000) / 1000,
+      energi_bulan: Math.round(energy * days * 100) / 100
+    };
+  });
+  const monthlyKwh = dailyKwh * days;
+  const result = {
+    total_watt: Math.round(totalWatt * 100) / 100,
+    kwh_hari: Math.round(dailyKwh * 1000) / 1000,
+    kwh_bulan: Math.round(monthlyKwh * 100) / 100,
+    tarif,
+    biaya: Math.round(monthlyKwh * tariff),
+    rincian: details
+  };
+  currentResult = result;
+  updateView(result);
+  if (showMessage) notify("Catatan hitung diperbarui.");
 }
 
 $("add-device").addEventListener("click", () => addDevice());

@@ -1,16 +1,16 @@
 # Voltwise
 
-Kalkulator energi listrik rumah berbasis Flask. Daftar perangkat dan pengaturan disimpan di browser pengguna.
+Kalkulator listrik rumah yang bisa dipublikasikan sebagai situs statis. Perhitungan berjalan di browser, sedangkan daftar perangkat disimpan di browser pengguna.
 
 ## Menjalankan lokal
+
+Buka `index.html` langsung, atau jalankan Flask:
 
 ```powershell
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Buka `http://127.0.0.1:5000`.
+## GitHub Pages
 
-## Deploy ke Render
-
-Konfigurasi service ada di `render.yaml`. Render memasang dependensi dari `requirements.txt` dan menjalankan aplikasi dengan Gunicorn.
+Gunakan `index.html` di root repositori dan folder `static/` untuk aset. Di GitHub, buka **Settings → Pages**, pilih **Deploy from a branch**, lalu pilih branch `main` dan folder `/ (root)`.
